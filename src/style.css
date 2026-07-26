@@ -1,0 +1,126 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: #f8fafc;
+  color: #0f172a;
+  padding: 2rem 1rem;
+}
+
+.gallery-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.gallery-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.gallery-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  font-family: "EB Garamond", serif;
+}
+
+.gallery-header p {
+  font-size: 1.9rem;
+  color: #1069e6;
+  font-family: "EB Garamond", serif;
+}
+
+/* 
+  RESPONSIVE GRID LAYOUT 
+*/
+.gallery-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+  /* Mobile: 1 Column (12 stacked cards) */
+}
+
+/* Tablet Breakpoint: 2 Columns (6 rows) */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop Breakpoint: 4 Columns (3 rows) */
+@media (min-width: 1024px) {
+  .gallery-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Card Component Design */
+.card {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* 
+  PORTRAIT IMAGE WRAPPER
+  Height is increased to 340px on mobile to give a taller portrait ratio
+*/
+.card-image-wrapper {
+  width: 100%;
+  height: 340px;
+  /* Gives a distinct vertical/portrait orientation */
+  overflow: hidden;
+  background-color: #e2e8f0;
+}
+
+.card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Ensures image fills portrait box without stretching */
+  transition: transform 0.3s ease;
+}
+
+.card:hover .card-image {
+  transform: scale(1.05);
+}
+
+/* On Desktop & Tablet, revert image height so grid remains balanced */
+@media (min-width: 640px) {
+  .card-image-wrapper {
+    height: 220px;
+  }
+}
+
+.card-content {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  font-family: "EB Garamond", serif;
+}
+
+.card-description {
+  font-size: 1.25rem;
+  color: #0762e2;
+  line-height: 1.4;
+  font-family: "EB Garamond", serif;
+}
